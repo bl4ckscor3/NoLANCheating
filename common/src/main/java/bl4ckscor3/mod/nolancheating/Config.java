@@ -8,7 +8,7 @@ import net.neoforged.neoforge.common.ModConfigSpec.BooleanValue;
 public class Config {
 	public static final ModConfigSpec CONFIG_SPEC;
 	public static final Config CONFIG;
-	public BooleanValue removeButtonInOpenToLANScreen, removeButtonInWorldOptionsScreen, removeButtonInCreateNewWorldScreen;
+	public BooleanValue removeButtonInWorldOptionsScreen, removeButtonInCreateNewWorldScreen;
 
 	static {
 		Pair<Config, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(Config::new);
@@ -18,12 +18,8 @@ public class Config {
 	}
 
 	public Config(ModConfigSpec.Builder builder) {
-		removeButtonInOpenToLANScreen = builder
-			.comment("Removes the \"Allow Commands\" button in the \"Open to LAN\" screen, if set to \"true\".")
-			.define("removeButtonInOpenToLANScreen", true);
-
 		removeButtonInWorldOptionsScreen = builder
-			.comment("Removes the \"Allow Commands\" button in the \"World Options\" screen, if set to \"true\".")
+			.comment("Removes the \"Allow Commands\" and \"Command Access\" buttons in the \"World Options\" screen, if set to \"true\".")
 			.define("removeButtonInWorldOptionsScreen", true);
 
 		removeButtonInCreateNewWorldScreen = builder
