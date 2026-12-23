@@ -15,6 +15,6 @@ public class GameTabMixin {
 	@Inject(method = "<init>", at = @At("TAIL"))
 	private void nolancheating$maybeRemoveAllowCommandsButton(CallbackInfo ci, @Local(name = "allowCommandsButton") CycleButton<Boolean> allowCommandsButton) {
 		if (Config.CONFIG.removeButtonInCreateNewWorldScreen.get())
-			allowCommandsButton.visible = false;
+			allowCommandsButton.setVisible(false);
 	}
 }
